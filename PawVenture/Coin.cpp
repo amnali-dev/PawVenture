@@ -1,22 +1,24 @@
 #include "Coin.h"
-Coin::Coin() :coin_sprite(coin_texture), coin_anim_speed(0.15f), current_frame(0)
-{
-	coin_texture.loadFromFile("CatRunner_Assets/Images/Coins/coins_sheet.png");
-	coin_sprite.setTextureRect(sf::IntRect({ 0,0 }, { 76,83 }));
-	coin_sprite.setScale({ 0.6f,0.6f });
-	coin_sprite.setPosition({ 230.f,440.f });
-}
 
-void Coin::animation()
-{
-	if (coin_anim_clock.getElapsedTime().asSeconds() >= coin_anim_speed) {
-		current_frame++;
-		if (current_frame >= 8) {
-			current_frame = 0;
-		}
-		coin_anim_clock.restart();
-	}
-	int x = (current_frame % 4) * 76;
-	int y = (current_frame / 4) * 83;
-	coin_sprite.setTextureRect(sf::IntRect({ x,y }, { 76,83 }));
+Coin::Coin(float spawnX, float spawnY) : Collectible(0, 1) {
+    if (!texture.loadFromFile("CatRunner_Assets/Images/Collectibles/coin.png")) {
+        sf::Image fallback({ 34, 34 }, sf::Color::Transparent);
+        for (unsigned int x = 0; x < 34; ++x) {
+            for (unsigned int y = 0; y < 34; ++y) {
+                float dx = static_cast<float>(x) - 16.5f;
+                float dy = static_cast<float>(y) - 16.5f;
+                float distSq = dx * dx + dy * dy;
+                if (distSq <= 15.f * 15.f) {
+                    fallback.setPixel({ x, y }, distSq <= 11.f * 11.f
+                        ? sf::Color(255, 215, 0)
+                        : sf::Color(218, 165, 32));
+                }
+            }
+        }
+        (void)texture.loadFromImage(fallback);
+    }
+
+    sprite.setTexture(texture, true);
+    baseY = spawnY;
+    sprite.setPosition({ spawnX, baseY });
 }

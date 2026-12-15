@@ -5,9 +5,11 @@
 
 int main()
 {
-    srand(time(0));
-    sf::RenderWindow win(sf::VideoMode({ WIN_WIDTH,WIN_HEIGHT }), "Cat Runner");
+    sf::RenderWindow win(sf::VideoMode({ WIN_WIDTH, WIN_HEIGHT }), "Paw Venture - Cat Runner");
+    win.setFramerateLimit(60);
+
     Game game(win);
     game.startGameLoop();
+
     return 0;
 }
