@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="PawVenture/PawVenture.vcxproj" />
+  <Project Path="PawVenture/PawVenture.vcxproj" Id="8de9ec05-1182-488b-9f1a-7cdee6ba1711" />
 </Solution>

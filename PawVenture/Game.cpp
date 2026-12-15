@@ -2,7 +2,8 @@
 
 Game::Game(sf::RenderWindow& window) :win(window), bg_sprite(bg_texture),
 ground1_sprite(ground_texture), ground2_sprite(ground_texture),
-scenery1_sprite(scenery_texture), scenery2_sprite(scenery_texture)
+scenery1_sprite(scenery_texture), scenery2_sprite(scenery_texture),
+obstacles_counter(81), obstacles_spawn(80), run_game(true), is_entered_pressed(false)
 {
 	//Background
 	if (!bg_texture.loadFromFile("CatRunner_Assets/Images/Background/background.png")) {
@@ -40,9 +41,18 @@ scenery1_sprite(scenery_texture), scenery2_sprite(scenery_texture)
 	scenery1_sprite.setPosition({ -13.f,185.f });
 	scenery2_sprite.setScale({ 0.6f,0.5f });
 	scenery2_sprite.setPosition({ scenery1_sprite.getGlobalBounds().size.x - 13.1f,185.f });
+
+	//sound
+	bg_music.openFromFile("CatRunner_Assets/Audio/music_loop.wav");
+	bg_music.setLooping(true);  //for continous repitition
+	bg_music.setVolume(10.f);
+	//bg_music.play();
+
+
 }
 void Game::startGameLoop()
 {
+	win.setFramerateLimit(60);
 	sf::Clock clock;
 	while (win.isOpen()) {   //game loop
 		sf::Time dt = clock.restart();
@@ -50,25 +60,71 @@ void Game::startGameLoop()
 			if (event->is<sf::Event::Closed>()) {
 				win.close();
 			}
-			if (event->getIf<sf::Event::KeyPressed>()) {
-				if (event->getIf<sf::Event::KeyPressed>()->code == sf::Keyboard::Key::Space) {
+			if (event->getIf<sf::Event::KeyPressed>() && run_game) {
+				if (event->getIf<sf::Event::KeyPressed>()->code == sf::Keyboard::Key::Enter && !is_entered_pressed) {
+					is_entered_pressed = true;
+					bg_music.play();
+				}
+				if (event->getIf<sf::Event::KeyPressed>()->code == sf::Keyboard::Key::Space && is_entered_pressed) {
 					cat.setState(CatState::Jumping);
 				}
-				if (event->getIf<sf::Event::KeyPressed>()->code == sf::Keyboard::Key::Down) {
+				if (event->getIf<sf::Event::KeyPressed>()->code == sf::Keyboard::Key::Down && is_entered_pressed) {
 					cat.setState(CatState::Sliding);
 				}
 			}
 		}
 
 		win.clear();
-		cat.update();
-		moveGround(dt);
-		moveScenery(dt);
+		doProcessing(dt);
 		draw();
 		win.display();
 	}
 }
 
+void Game::doProcessing(sf::Time dt)
+{
+	if (is_entered_pressed) {
+		cat.update();
+		sf::FloatRect previous_Cat_Bounds = cat.cat_sprite.getGlobalBounds();
+		cat.Jump(dt);
+		platformCollision(previous_Cat_Bounds);
+		if (obstacles_counter > obstacles_spawn) {
+			obstacles.push_back(Obstacles());
+			obstacles_counter = 0;
+		}
+		obstacles_counter++;
+		for (int i = 0;i < obstacles.size();) {
+			obstacles[i].moveLeft(dt);
+			float right_bound = obstacles[i].obstacles_sprite.getGlobalBounds().position.x + obstacles[i].obstacles_sprite.getGlobalBounds().size.x;
+			if (right_bound < 0) {
+				obstacles.erase(obstacles.begin() + i);
+			}
+			else {
+				i++;
+			}
+		}
+		if (cat.isOnPlatform) {
+			bool isPlatformUnderCat = false;
+			sf::FloatRect catBounds = cat.cat_sprite.getGlobalBounds();
+			for (Obstacles& ob : obstacles) {
+				if (!ob.isPlatform())  continue;
+				sf::FloatRect platformBounds = ob.obstacles_sprite.getGlobalBounds();
+				bool horizontalCheck = catBounds.position.x + catBounds.size.x > platformBounds.position.x
+					&& platformBounds.position.x + platformBounds.size.x > catBounds.position.x;
+				if (horizontalCheck) {
+					isPlatformUnderCat = true;
+					break;
+				}
+			}
+			if (!isPlatformUnderCat) {
+				cat.fallFromPlatform();
+			}
+		}
+		coin.animation();
+		moveGround(dt);
+		moveScenery(dt);
+	}
+}
 void Game::draw() {
 	win.draw(bg_sprite);
 	win.draw(scenery1_sprite);
@@ -76,6 +132,9 @@ void Game::draw() {
 	win.draw(ground1_sprite);
 	win.draw(ground2_sprite);
 	win.draw(cat.cat_sprite);
+	for (Obstacles& obs : obstacles) {
+		win.draw(obs.obstacles_sprite);
+	}
 }
 
 void Game::moveGround(sf::Time& dt)
@@ -99,5 +158,27 @@ void Game::moveScenery(sf::Time& dt)
 	}
 	if (scenery2_sprite.getGlobalBounds().position.x + scenery1_sprite.getGlobalBounds().size.x < 0) {
 		scenery2_sprite.setPosition({ (scenery1_sprite.getGlobalBounds().position.x + scenery1_sprite.getGlobalBounds().size.x) - 13.1f,185.f });
+	}
+}
+
+void Game::platformCollision(const sf::FloatRect prevCatBounds)   //previousCatBounds  
+{
+	sf::FloatRect currentBounds = cat.cat_sprite.getGlobalBounds();
+	float prev_bottom = prevCatBounds.position.y + prevCatBounds.size.y;
+	float current_bottom = currentBounds.position.y + currentBounds.size.y;
+	for (Obstacles& ob : obstacles) {
+		if (!ob.isPlatform()) {
+			continue;
+		}
+		sf::FloatRect platformBounds = ob.obstacles_sprite.getGlobalBounds();
+		float platformTop = platformBounds.position.y;
+		bool isFalling = (prev_bottom < current_bottom);
+		bool crossedTop = prev_bottom <= platformTop && current_bottom >= platformTop;
+		bool horizontalCheck = currentBounds.position.x + currentBounds.size.x > platformBounds.position.x
+			&& platformBounds.position.x + platformBounds.size.x > currentBounds.position.x;
+		if (isFalling && horizontalCheck && crossedTop) {
+			cat.landOn(462.f);   //platformTop
+			break;
+		}
 	}
 }
