@@ -620,7 +620,7 @@ void Game::setupMenusAndUi()
 	makeBtn(btnSettingsBack, "Back", { cx, 448.f }, { 196.f, 44.f }, 19u, ButtonStyle::JellyPill, ButtonTheme::Sky, ButtonIcon::Back);
 
 	// Leaderboard
-	lbColumnHeader.setString("RANK             PLAYER                                 SCORE");
+	lbColumnHeader.setString("RANK             PLAYER                                                                                         SCORE");
 	lbColumnHeader.setCharacterSize(13u);
 	lbColumnHeader.setStyle(sf::Text::Bold);
 	lbColumnHeader.setFillColor(kRusset);
