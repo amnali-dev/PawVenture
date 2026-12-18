@@ -111,12 +111,12 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\SFML-3.1.0\include</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>D:\SFML\SFML-3.1.0\include</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\SFML-3.1.0\lib</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>D:\SFML\SFML-3.1.0\lib</AdditionalLibraryDirectories>
       <AdditionalDependencies>sfml-graphics-d.lib;sfml-window-d.lib;sfml-audio-d.lib;sfml-network-d.lib;sfml-system-d.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
@@ -157,7 +157,6 @@
     <ClCompile Include="LeaderBoardManager.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="ObjectSpawner.cpp" />
-    <ClCompile Include="Obstacle.cpp" />
     <ClCompile Include="Obstacles.cpp" />
     <ClCompile Include="overheadObstacle.cpp" />
     <ClCompile Include="ScreenState.cpp" />
@@ -175,7 +174,6 @@
     <ClInclude Include="GroundBarrier.h" />
     <ClInclude Include="LeaderBoardManager.h" />
     <ClInclude Include="ObjectSpawner.h" />
-    <ClInclude Include="Obstacle.h" />
     <ClInclude Include="Obstacles.h" />
     <ClInclude Include="overheadObstacle.h" />
     <ClInclude Include="ScreenState.h" />

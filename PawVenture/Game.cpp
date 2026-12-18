@@ -74,8 +74,8 @@ namespace
 	void drawSoftCloud(sf::RenderWindow& win, sf::Vector2f pos, float sc, sf::Color tint)
 	{
 		const struct Puff { float x, y, r; } puffs[5] = {
-			{ -42.f,  8.f, 20.f }, { -18.f, -8.f, 27.f }, { 10.f, -15.f, 30.f },
-			{  38.f, -2.f, 22.f }, {  12.f, 10.f, 24.f }
+			{ -42.f,  8.f, 20.f },{ -18.f, -8.f, 27.f },{ 10.f, -15.f, 30.f },
+			{ 38.f, -2.f, 22.f },{ 12.f, 10.f, 24.f }
 		};
 		for (const auto& p : puffs) {
 			sf::CircleShape c(p.r * sc, 20);
@@ -620,7 +620,7 @@ void Game::setupMenusAndUi()
 	makeBtn(btnSettingsBack, "Back", { cx, 448.f }, { 196.f, 44.f }, 19u, ButtonStyle::JellyPill, ButtonTheme::Sky, ButtonIcon::Back);
 
 	// Leaderboard
-	lbColumnHeader.setString("RANK             PLAYER                                 SCORE");
+	lbColumnHeader.setString("RANK             PLAYER                                                                                         SCORE");
 	lbColumnHeader.setCharacterSize(13u);
 	lbColumnHeader.setStyle(sf::Text::Bold);
 	lbColumnHeader.setFillColor(kRusset);

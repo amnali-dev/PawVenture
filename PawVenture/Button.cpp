@@ -170,8 +170,8 @@ namespace
 	{
 		const struct Blob { float x, y, rx, ry; } blobs[3] = {
 			{ -r * 0.42f,  r * 0.24f, r * 0.58f, r * 0.52f },
-			{  r * 0.42f,  r * 0.24f, r * 0.58f, r * 0.52f },
-			{  0.f,       -r * 0.20f, r * 0.72f, r * 0.64f }
+			{ r * 0.42f,  r * 0.24f, r * 0.58f, r * 0.52f },
+			{ 0.f,       -r * 0.20f, r * 0.72f, r * 0.64f }
 		};
 		for (const auto& b : blobs)
 			drawCenteredCircle(win, { c.x + b.x, c.y + b.y }, b.rx, sf::Color(92, 40, 18), { 1.f, b.ry / b.rx });
@@ -278,8 +278,8 @@ void drawPawPrint(sf::RenderWindow& win, sf::Vector2f center, float size, float 
 	const struct Toe { float x, y, tilt; } toes[4] = {
 		{ -0.44f, -0.14f, -30.f },
 		{ -0.16f, -0.34f, -10.f },
-		{  0.16f, -0.34f,  10.f },
-		{  0.44f, -0.14f,  30.f }
+		{ 0.16f, -0.34f,  10.f },
+		{ 0.44f, -0.14f,  30.f }
 	};
 	for (const auto& t : toes) {
 		sf::CircleShape toe(size * 0.135f, 16);
@@ -371,13 +371,13 @@ void drawPawBannerBar(sf::RenderWindow& win, sf::Vector2f barCenter, sf::Vector2
 
 	// 3. Plush Scalloped Fluffy Cat Paw Medallion overlapping left edge
 	const struct Lobe { float x, y, r; } lobes[7] = {
-		{  0.00f,  0.12f, 0.72f }, // bottom palm puff
+		{ 0.00f,  0.12f, 0.72f }, // bottom palm puff
 		{ -0.46f,  0.14f, 0.44f }, // lower-left cheek
-		{  0.46f,  0.14f, 0.44f }, // lower-right cheek
+		{ 0.46f,  0.14f, 0.44f }, // lower-right cheek
 		{ -0.60f, -0.22f, 0.34f }, // outer-left toe fluff
 		{ -0.24f, -0.48f, 0.36f }, // inner-left toe fluff
-		{  0.24f, -0.48f, 0.36f }, // inner-right toe fluff
-		{  0.60f, -0.22f, 0.34f }  // outer-right toe fluff
+		{ 0.24f, -0.48f, 0.36f }, // inner-right toe fluff
+		{ 0.60f, -0.22f, 0.34f }  // outer-right toe fluff
 	};
 
 	// Pass A: Soft drop shadow
@@ -400,8 +400,8 @@ void drawPawBannerBar(sf::RenderWindow& win, sf::Vector2f barCenter, sf::Vector2
 	const struct Bean { float x, y, deg; } beans[4] = {
 		{ -0.52f, -0.18f, -28.f },
 		{ -0.20f, -0.42f, -10.f },
-		{  0.20f, -0.42f,  10.f },
-		{  0.52f, -0.18f,  28.f }
+		{ 0.20f, -0.42f,  10.f },
+		{ 0.52f, -0.18f,  28.f }
 	};
 	for (const auto& b : beans) {
 		const sf::Vector2f bp{ pawCenter.x + b.x * pawRadius, pawCenter.y + b.y * pawRadius };
