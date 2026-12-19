@@ -3,13 +3,13 @@
 0 123 Player
 0 110 Mittens
 0 107 Alya Alvi
+1 242 Alya
 1 200 Shadow
 1 150 Ginger
 1 114 Player
 1 110 Cleo
-1 81 Player
 2 250 Tiger
 2 180 Panther
 2 130 Nala
+2 127 Player
 2 125 Alya
-2 90 Felix
