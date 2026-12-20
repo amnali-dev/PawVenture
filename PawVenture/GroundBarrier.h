@@ -1,7 +1,7 @@
 #pragma once
-#include "Obstacle.h"
+#include "Obstacles.h"
 
-class GroundBarrier : public Obstacle {
+class GroundBarrier : public Obstacles {
 public:
     GroundBarrier(float spawnX, float groundY);
 };

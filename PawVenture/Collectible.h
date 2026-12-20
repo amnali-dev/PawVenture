@@ -17,4 +17,3 @@ public:
     sf::FloatRect getBounds() const override;
     void onCollide(Cat& cat, GameplayStats& stats) override;
 };
-

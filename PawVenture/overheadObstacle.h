@@ -1,7 +1,9 @@
 #pragma once
-#include "Obstacle.h"
+#include "Obstacles.h"
 
-class OverheadObstacle : public Obstacle {
+class OverheadObstacle : public Obstacles {
 public:
     OverheadObstacle(float spawnX, float groundY);
+    sf::FloatRect getBounds() const override;
+    void onCollide(Cat& cat, GameplayStats& stats) override;
 };

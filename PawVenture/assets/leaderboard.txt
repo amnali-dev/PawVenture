@@ -1,15 +1,30 @@
 0 150 Whiskers
 0 110 Mittens
+<<<<<<< HEAD
 0 109 Ahmad
 0 80 Oliver
 0 50 Luna
 1 506 Ali
+=======
+0 80 Oliver
+0 50 Luna
+0 30 Simba
+>>>>>>> 14760ae6d12203763bb173404f1e90b9a081bc9f
 1 200 Shadow
 1 150 Ginger
 1 110 Cleo
 1 70 Bella
+<<<<<<< HEAD
 2 250 Tiger
 2 180 Panther
 2 130 Nala
 2 90 Felix
 2 50 Jasper
+=======
+1 40 Milo
+2 1012 Player
+2 348 Player
+2 250 Tiger
+2 180 Panther
+2 143 Player
+>>>>>>> 14760ae6d12203763bb173404f1e90b9a081bc9f
