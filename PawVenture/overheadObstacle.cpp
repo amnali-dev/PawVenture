@@ -41,6 +41,8 @@ sf::FloatRect OverheadObstacle::getBounds() const {
         );
     }
 
+
+
     if (random_obstacle == 3) {
         // Cover only the middle red-and-white bar so you can jump over OR slide under
         return sf::FloatRect(
