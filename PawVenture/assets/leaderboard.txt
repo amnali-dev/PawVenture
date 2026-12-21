@@ -1,15 +1,15 @@
 0 150 Whiskers
+0 140 Player
 0 110 Mittens
-0 80 Oliver
-0 50 Luna
-0 30 Simba
+0 92 Player
+0 90 Amna Ali
 1 200 Shadow
 1 150 Ginger
 1 110 Cleo
+1 100 Player
 1 70 Bella
-1 40 Milo
 2 1012 Player
+2 975 Amna Ali
+2 509 Abdul Rehman
 2 348 Player
 2 250 Tiger
-2 180 Panther
-2 143 Player
