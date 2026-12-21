@@ -20,8 +20,8 @@ class Cat
 	const float defaultGroundY = 425.f;
 	float currentGroundY = 425.f;
 	float velocityY = 0.f;
-	const float jumpVelocity = -720.f; // was -750.f
-	const float gravity = 1700.f;      // was 2500.f then 1850
+	const float jumpVelocity = -690.f; // was -720.f
+	const float gravity = 1700.f;      
 
 
 public:

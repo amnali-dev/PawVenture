@@ -3,12 +3,12 @@
 0 175 Player
 0 158 Player
 0 156 Player
+1 943 UMM E FARWA 
+1 540 Abdul Rehman
 1 390 Player
 1 304 Player
 1 302 Player
-1 277 Player
-1 276 Player
-2 6461 Amna Ali
+2 1597 Amna Ali
 2 913 Player
 2 852 Player
 2 638 Player

@@ -30,6 +30,7 @@ namespace
 
 	void styleHudText(sf::Text& text, sf::Color fill, sf::Vector2f pos)
 	{
+	
 		text.setCharacterSize(19);
 		text.setStyle(sf::Text::Bold);
 		text.setFillColor(fill);
