@@ -6,7 +6,7 @@ Cat::Cat() : cat_sprite(cat_texture), currentFrame(0), anim_speed(0.15f), curren
 	cat_sprite.setTextureRect(sf::IntRect({ 0, 0 }, { 170, 139 }));
 
 	cat_sprite.setScale({ 0.7f, 0.7f });
-	cat_sprite.setPosition({ 100.f, groundY });
+	cat_sprite.setPosition({ 100.f, defaultGroundY });
 }
 
 void Cat::setState(CatState state)
@@ -26,31 +26,49 @@ void Cat::setState(CatState state)
 		}
 		else if (state == CatState::Sliding) {
 			velocityY = 0.f;
-			// Lower height and keep paws planted at the same ground level
 			cat_sprite.setScale({ 0.7f, 0.48f });
-			cat_sprite.setPosition({ 100.f, groundY + 30.5f });
+			cat_sprite.setPosition({ 100.f, currentGroundY + 30.5f });
 		}
 		else {
 			velocityY = 0.f;
 			cat_sprite.setScale({ 0.7f, 0.7f });
-			cat_sprite.setPosition({ 100.f, groundY });
+			cat_sprite.setPosition({ 100.f, currentGroundY });
 		}
 	}
 }
 
+void Cat::landOnPlatform(float platformTopY)
+{
+	float catH = cat_sprite.getGlobalBounds().size.y;
+	float standY = platformTopY - catH + 30.f; // Lower paws onto the grass top
+	currentGroundY = standY;
+	velocityY = 0.f;
+	cat_sprite.setPosition({ 100.f, standY });
+	if (currentState == CatState::Jumping) {
+		currentState = CatState::Running;
+		currentFrame = 0;
+		anim_Clock.restart();
+		cat_sprite.setTextureRect(sf::IntRect({ 0, 0 }, { 170, 139 }));
+	}
+}
+
+
 void Cat::update()
 {
 	float dt = physics_Clock.restart().asSeconds();
+	if (dt > 0.05f) dt = 0.05f;
 
-	// Vertical jump arc
-	if (currentState == CatState::Jumping) {
+	// Vertical jump or falling off a platform
+	if (currentState == CatState::Jumping || cat_sprite.getPosition().y < currentGroundY) {
 		velocityY += gravity * dt;
 		cat_sprite.move({ 0.f, velocityY * dt });
 
-		if (cat_sprite.getPosition().y >= groundY) {
-			cat_sprite.setPosition({ 100.f, groundY });
+		if (cat_sprite.getPosition().y >= currentGroundY) {
+			cat_sprite.setPosition({ 100.f, currentGroundY });
 			velocityY = 0.f;
-			setState(CatState::Running);
+			if (currentState == CatState::Jumping) {
+				setState(CatState::Running);
+			}
 		}
 	}
 
@@ -62,7 +80,7 @@ void Cat::update()
 				currentFrame = 0;
 			}
 			else if (currentState == CatState::Jumping) {
-				currentFrame = 3; // Hold airborne pose until landing
+				currentFrame = 3;
 			}
 			else {
 				setState(CatState::Running);

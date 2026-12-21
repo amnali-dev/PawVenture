@@ -15,7 +15,17 @@ FishBonus::FishBonus(float spawnX, float spawnY) : Collectible(0, 0) {
         (void)texture.loadFromImage(fallback);
     }
 
+    texture.setSmooth(true);
     sprite.setTexture(texture, true);
+
+    // Scale to ~34 px tall while keeping aspect ratio
+    sf::Vector2u texSize = texture.getSize();
+    if (texSize.x > 0 && texSize.y > 0) {
+        constexpr float targetHeight = 34.f;
+        float scale = targetHeight / static_cast<float>(texSize.y);
+        sprite.setScale({ scale, scale });
+    }
+
     baseY = spawnY;
     sprite.setPosition({ spawnX, baseY });
 }

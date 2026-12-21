@@ -20,7 +20,7 @@ struct ScoreEntry
 class LeaderboardManager
 {
 public:
-    explicit LeaderboardManager(std::string filePath = "assets/leaderboard.txt");
+    explicit LeaderboardManager(std::string filePath = "leaderboard.txt");
 
     bool qualifiesForTop(Difficulty difficulty, int score) const;
     int getBestScore(Difficulty difficulty) const;

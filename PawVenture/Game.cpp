@@ -1176,8 +1176,8 @@ void Game::draw()
 	// ---- ACTIVE GAMEPLAY WORLD + SEPARATE COINS PILL + COIN PROGRESS BAR ----
 	win.draw(bg_sprite); win.draw(scenery1_sprite); win.draw(scenery2_sprite);
 	win.draw(ground1_sprite); win.draw(ground2_sprite);
-	if (cat) win.draw(cat->cat_sprite);
 	if (spawner) spawner->render(win);
+	if (cat) win.draw(cat->cat_sprite);
 
 	// Top HUD row: Score | Coins (separate) | Fish | Difficulty & Best
 	drawCreamPanel(win, { 118.f, 38.f }, { 196.f, 40.f }, 20.f, 2.8f, true, false);
@@ -1261,6 +1261,7 @@ void Game::draw()
 		btnGameOverLeaderboard->draw(win);
 	}
 }
+
 
 // ============================================================================
 // 6. PARALLAX SCROLLING

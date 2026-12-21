@@ -12,22 +12,22 @@ ObjectSpawner::ObjectSpawner()
     speedMultiplier(1.0f),
     rng(std::random_device{}()) {
 }
-
 sf::FloatRect ObjectSpawner::getCatHitbox(const Cat& cat) const {
     sf::FloatRect raw = cat.cat_sprite.getGlobalBounds();
-    // Tighten horizontal padding around sprite transparency
-    float left = raw.position.x + 22.f;
-    float width = raw.size.x - 44.f;
-    float top = raw.position.y + 18.f;
-    float height = raw.size.y - 24.f;
 
-    // Adjust hitbox dynamically based on CatState (Jumping vs Sliding)
-    if (cat.getState() == CatState::Jumping) {
-        top -= 95.f;
-    }
-    else if (cat.getState() == CatState::Sliding) {
-        top += height * 0.48f;
-        height *= 0.52f;
+    // Proportional padding (avoids negative width/height regardless of sprite scale)
+    float padX = raw.size.x * 0.15f;
+    float padY = raw.size.y * 0.10f;
+
+    float left = raw.position.x + padX;
+    float width = std::max(10.f, raw.size.x - padX * 2.f);
+    float top = raw.position.y + padY;
+    float height = std::max(10.f, raw.size.y - padY * 2.f);
+
+    // Only shrink the hitbox slightly if sliding doesn't already change the sprite height
+    if (cat.getState() == CatState::Sliding) {
+        top += height * 0.35f;
+        height *= 0.65f;
     }
 
     return sf::FloatRect({ left, top }, { width, height });
@@ -48,22 +48,25 @@ void ObjectSpawner::spawnNextWave() {
         objects.push_back(std::make_unique<Coin>(spawnX + 55.f, groundTopY - 125.f));
     }
     else if (pattern == 1) {
-        // Overhead barrier (slide under) with low coins
+        // Grass platform with coin on top of it
         objects.push_back(std::make_unique<OverheadObstacle>(spawnX, groundTopY));
-        objects.push_back(std::make_unique<Coin>(spawnX + 15.f, groundTopY - 38.f));
+        objects.push_back(std::make_unique<Coin>(spawnX + 80.f, groundTopY - 115.f));
     }
+
     else if (pattern == 2) {
         // Ground barrier followed by high FishBonus reward
         objects.push_back(std::make_unique<GroundBarrier>(spawnX, groundTopY));
-        objects.push_back(std::make_unique<FishBonus>(spawnX + 140.f, groundTopY - 135.f));
+        objects.push_back(std::make_unique<FishBonus>(spawnX + 140.f, groundTopY - 115.f));
+
     }
     else {
         // Straight line of coins + rare FishBonus
         for (int i = 0; i < 3; ++i) {
-            objects.push_back(std::make_unique<Coin>(spawnX + i * 48.f, groundTopY - 45.f));
+            objects.push_back(std::make_unique<Coin>(spawnX + i * 62.f, groundTopY - 58.f));
         }
-        objects.push_back(std::make_unique<FishBonus>(spawnX + 155.f, groundTopY - 95.f));
+        objects.push_back(std::make_unique<FishBonus>(spawnX + 205.f, groundTopY - 78.f));
     }
+
 }
 
 void ObjectSpawner::update(float dt, float baseSpeed, Cat& cat, GameplayStats& stats) {
@@ -86,6 +89,9 @@ void ObjectSpawner::update(float dt, float baseSpeed, Cat& cat, GameplayStats& s
     float currentSpeed = baseSpeed * speedMultiplier;
     sf::FloatRect catBox = getCatHitbox(cat);
 
+    // Reset ground each frame; if still on a platform, onCollide() raises it again
+    cat.setGroundLevel(cat.getDefaultGroundY());
+
     // Polymorphic update & collision loop
     for (auto& obj : objects) {
         if (!obj->isActive()) continue;
@@ -106,6 +112,7 @@ void ObjectSpawner::update(float dt, float baseSpeed, Cat& cat, GameplayStats& s
         objects.end()
     );
 }
+
 
 void ObjectSpawner::render(sf::RenderWindow& window) {
     for (auto& obj : objects) {
