@@ -4,32 +4,24 @@
 #include <cstdint>
 
 namespace
-{
+{    
 	constexpr float kPi = 3.14159265358979323846f;
-
 	// Warm cream / chocolate / golden theme matching Main Menu & Game Over cards
-	const sf::Color kCocoa(104, 46, 18);
-	const sf::Color kCocoaDark(74, 30, 12);
-	const sf::Color kRusset(138, 78, 44);
-	const sf::Color kGoldTitle(255, 206, 62);
-	const sf::Color kCreamText(255, 248, 232);
-	const sf::Color kGreenAccent(68, 174, 30);
+	const sf::Color kCocoa(104, 46, 18) , kCocoaDark(74, 30, 12) , kRusset(138, 78, 44) ,
+		            kGoldTitle(255, 206, 62), kCreamText(255, 248, 232), kGreenAccent(68, 174, 30);
 
-	void centerOrigin(sf::Text& text)
-	{
+	void centerOrigin(sf::Text& text){
 		const sf::FloatRect b = text.getLocalBounds();
 		text.setOrigin({ b.position.x + b.size.x * 0.5f, b.position.y + b.size.y * 0.5f });
 	}
 
-	void placeText(sf::Text& text, const std::string& str, sf::Vector2f pos)
-	{
+	void placeText(sf::Text& text, const std::string& str, sf::Vector2f pos){
 		text.setString(str);
 		centerOrigin(text);
 		text.setPosition(pos);
 	}
 
-	void styleHudText(sf::Text& text, sf::Color fill, sf::Vector2f pos)
-	{
+	void styleHudText(sf::Text& text, sf::Color fill, sf::Vector2f pos){
 	
 		text.setCharacterSize(19);
 		text.setStyle(sf::Text::Bold);
@@ -37,8 +29,7 @@ namespace
 		text.setPosition(pos);
 	}
 
-	void drawMiniCoinIcon(sf::RenderWindow& win, sf::Vector2f center, float r)
-	{
+	void drawMiniCoinIcon(sf::RenderWindow& win, sf::Vector2f center, float r){
 		sf::CircleShape rim(r + 2.2f, 20);
 		rim.setOrigin({ r + 2.2f, r + 2.2f });
 		rim.setPosition(center);
@@ -72,8 +63,7 @@ namespace
 		win.draw(gloss);
 	}
 
-	void drawSoftCloud(sf::RenderWindow& win, sf::Vector2f pos, float sc, sf::Color tint)
-	{
+	void drawSoftCloud(sf::RenderWindow& win, sf::Vector2f pos, float sc, sf::Color tint){
 		const struct Puff { float x, y, r; } puffs[5] = {
 			{ -42.f,  8.f, 20.f },{ -18.f, -8.f, 27.f },{ 10.f, -15.f, 30.f },
 			{ 38.f, -2.f, 22.f },{ 12.f, 10.f, 24.f }
@@ -87,8 +77,7 @@ namespace
 		}
 	}
 
-	void drawVerticalTint(sf::RenderWindow& win, float yTop, float yBot, sf::Color topCol, sf::Color botCol)
-	{
+	void drawVerticalTint(sf::RenderWindow& win, float yTop, float yBot, sf::Color topCol, sf::Color botCol){
 		const float W = static_cast<float>(WIN_WIDTH);
 		sf::VertexArray q(sf::PrimitiveType::Triangles);
 		q.append({ { 0.f, yTop }, topCol }); q.append({ { W, yTop }, topCol }); q.append({ { W, yBot }, botCol });
@@ -97,8 +86,7 @@ namespace
 	}
 
 	void drawDaisy(sf::RenderWindow& win, sf::Vector2f top, float r, sf::Color petalCol = sf::Color(255, 253, 246),
-		sf::Color centerCol = sf::Color(255, 206, 52))
-	{
+		sf::Color centerCol = sf::Color(255, 206, 52)){
 		for (int i = 0; i < 6; ++i) {
 			const float ang = i * 60.f * (kPi / 180.f);
 			sf::CircleShape p(r * 0.56f, 10);
@@ -118,8 +106,7 @@ namespace
 
 	void drawCreamCardHeader(sf::RenderWindow& win, sf::Text& header, const std::string& title,
 		sf::Vector2f center, sf::Vector2f size, float headerY, float radius = 32.f,
-		unsigned int titleSize = 34u, bool sidePaws = true)
-	{
+		unsigned int titleSize = 34u, bool sidePaws = true){
 		drawCreamPanel(win, center, size, radius, 3.6f, true, sidePaws);
 		header.setCharacterSize(titleSize);
 		header.setStyle(sf::Text::Bold);
@@ -129,49 +116,38 @@ namespace
 		win.draw(header);
 	}
 }
-
-// ============================================================================
-// 1. CONSTRUCTOR: Load Friendly Rounded Fonts, World Layers & Audio
-// ============================================================================
+//========================================================
+// CONSTRUCTOR: Load Friendly Rounded Fonts, World Layers & Audio
 Game::Game(sf::RenderWindow& window)
 	: win(window), bg_sprite(bg_texture), ground1_sprite(ground_texture),
-	ground2_sprite(ground_texture), scenery1_sprite(scenery_texture), scenery2_sprite(scenery_texture)
-{
-	if (bg_texture.loadFromFile("CatRunner_Assets/Images/Background/background.png"))
+	ground2_sprite(ground_texture), scenery1_sprite(scenery_texture), scenery2_sprite(scenery_texture){
+	if (bg_texture.loadFromFile("CatRunner_Assets/Images/Background/background.png")) {
 		bg_sprite.setTexture(bg_texture, true);
-	bg_sprite.setScale({ 0.7f, 0.725f });
-	bg_sprite.setPosition({ 0.f, -100.f });
-
+		bg_sprite.setScale({ 0.7f, 0.725f });
+		bg_sprite.setPosition({ 0.f, -100.f });
+	}
 	if (ground_texture.loadFromFile("CatRunner_Assets/Images/Ground/ground.png")) {
 		ground1_sprite.setTexture(ground_texture, true);
 		ground2_sprite.setTexture(ground_texture, true);
+		ground1_sprite.setScale({ 0.99999f, 2.75f });
+		ground1_sprite.setPosition({ -3.9f, 470.f });
+		ground2_sprite.setScale({ 0.99999f, 2.75f });
+		ground2_sprite.setPosition({ ground1_sprite.getGlobalBounds().size.x - 10.9f, 470.f });
 	}
-	ground1_sprite.setScale({ 0.99999f, 2.75f });
-	ground1_sprite.setPosition({ -3.9f, 470.f });
-	ground2_sprite.setScale({ 0.99999f, 2.75f });
-	ground2_sprite.setPosition({ ground1_sprite.getGlobalBounds().size.x - 10.9f, 470.f });
-
 	if (scenery_texture.loadFromFile("CatRunner_Assets/Images/Scenery/scenery.png")) {
 		scenery1_sprite.setTexture(scenery_texture, true);
 		scenery2_sprite.setTexture(scenery_texture, true);
+		scenery1_sprite.setScale({ 0.6f, 0.5f });
+		scenery1_sprite.setPosition({ -13.f, 185.f });
+		scenery2_sprite.setScale({ 0.6f, 0.5f });
+		scenery2_sprite.setPosition({ scenery1_sprite.getGlobalBounds().size.x - 13.1f, 185.f });
 	}
-	scenery1_sprite.setScale({ 0.6f, 0.5f });
-	scenery1_sprite.setPosition({ -13.f, 185.f });
-	scenery2_sprite.setScale({ 0.6f, 0.5f });
-	scenery2_sprite.setPosition({ scenery1_sprite.getGlobalBounds().size.x - 13.1f, 185.f });
-
-	// Friendly rounded game fonts (falls back safely to standard Windows fonts)
-	hudFontLoaded = hudFont.openFromFile("C:/Windows/Fonts/ARLRDBD.TTF") ||
-		hudFont.openFromFile("C:/Windows/Fonts/trebucbd.ttf") ||
-		hudFont.openFromFile("C:/Windows/Fonts/segoeuib.ttf") ||
-		hudFont.openFromFile("C:/Windows/Fonts/arial.ttf");
-
-	titleFontLoaded = titleFont.openFromFile("C:/Windows/Fonts/COOPBL.TTF") ||
-		titleFont.openFromFile("C:/Windows/Fonts/BRLNSDB.TTF") ||
-		titleFont.openFromFile("C:/Windows/Fonts/ARLRDBD.TTF") ||
-		titleFont.openFromFile("C:/Windows/Fonts/trebucbd.ttf");
-	if (!titleFontLoaded) titleFont = hudFont;
-
+	// Friendly rounded game fonts 
+	isHudFontLoaded = hudFont.openFromFile("C:/Windows/Fonts/ARLRDBD.TTF") || hudFont.openFromFile("C:/Windows/Fonts/trebucbd.ttf") ||
+		hudFont.openFromFile("C:/Windows/Fonts/segoeuib.ttf") || hudFont.openFromFile("C:/Windows/Fonts/arial.ttf");
+	isTitleFontLoaded = titleFont.openFromFile("C:/Windows/Fonts/COOPBL.TTF") || titleFont.openFromFile("C:/Windows/Fonts/BRLNSDB.TTF") ||
+		titleFont.openFromFile("C:/Windows/Fonts/ARLRDBD.TTF") || titleFont.openFromFile("C:/Windows/Fonts/trebucbd.ttf");
+	if (!isTitleFontLoaded) titleFont = hudFont;
 	// Gameplay HUD fish icon (inside its own pill right next to the separate Coins pill)
 	fishBody.setRadius(10.f);
 	fishBody.setScale({ 1.25f, 0.8f });
@@ -188,7 +164,7 @@ Game::Game(sf::RenderWindow& window)
 	fishTail.setOutlineColor(sf::Color(28, 86, 142));
 	fishTail.setOutlineThickness(2.2f);
 
-	if (hudFontLoaded) {
+	if (isHudFontLoaded) {
 		styleHudText(scoreText, kCocoa, { 38.f, 25.f });
 		styleHudText(coinsText, kCocoa, { 279.f, 25.f });
 		styleHudText(fishText, kCocoa, { 432.f, 25.f });
@@ -203,28 +179,21 @@ Game::Game(sf::RenderWindow& window)
 	audio.setMood(AudioMood::Menu);
 	audio.startMusic();
 }
-
-// ============================================================================
-// 2. BRIGHT LIVING MEADOW, CORNER DAISY BUSHES & PAW VENTURE SIGN
-// ============================================================================
-void Game::initLiveMenu()
-{
+// Initialize live menu objects
+void Game::initLiveMenu(){
 	const float W = static_cast<float>(WIN_WIDTH);
-
 	clouds = {
 		{ 140.f,  98.f, 1.18f, 15.f },
 		{ 420.f,  62.f, 0.65f, 11.f },
 		{ 910.f,  94.f, 1.24f, 17.f },
 		{ 1180.f, 146.f, 0.78f, 13.f }
 	};
-
 	birds = {
 		{ 880.f, 128.f, 34.f, 0.0f, 0.90f },
 		{ 912.f, 140.f, 32.f, 1.1f, 0.78f },
 		{ 260.f, 154.f, 28.f, 0.8f, 0.74f }
 	};
-
-	// Small cheerful daisies & blossoms scattered cleanly along the sunny grass lip
+	// Small daisies & blossoms
 	const sf::Color blossomCols[3] = {
 		sf::Color(255, 253, 246),
 		sf::Color(255, 232, 240),
@@ -233,56 +202,34 @@ void Game::initLiveMenu()
 	meadowBlooms.clear();
 	for (int i = 0; i < 18; ++i) {
 		meadowBlooms.push_back({
-			static_cast<float>(i) * (W / 15.f) + static_cast<float>((i * 23) % 26),
-			472.f + static_cast<float>(i % 3) * 4.f,
-			0.75f + static_cast<float>(i % 3) * 0.16f,
-			i * 0.77f,
-			i % 2,
-			blossomCols[i % 3]
-			});
+			static_cast<float>(i) * (W / 15.f) + static_cast<float>((i * 23) % 26), 472.f + static_cast<float>(i % 3) * 4.f,
+			0.75f + static_cast<float>(i % 3) * 0.16f,i * 0.77f,i % 2,blossomCols[i % 3]});
 	}
-
 	const sf::Color wingCols[3] = {
-		sf::Color(255, 224, 96, 232),
-		sf::Color(255, 176, 206, 228),
-		sf::Color(148, 220, 255, 228)
+		sf::Color(255, 224, 96, 232) ,sf::Color(255, 176, 206, 228) ,sf::Color(148, 220, 255, 228)
 	};
 	butterflies.clear();
 	for (int i = 0; i < 4; ++i) {
 		const float by = 382.f + static_cast<float>((i * 31) % 62);
 		butterflies.push_back({
-			static_cast<float>((i * 240 + 80) % static_cast<int>(W)),
-			by, by,
-			-32.f - (i % 3) * 10.f,
-			i * 1.4f,
-			0.88f + (i % 2) * 0.16f,
-			wingCols[i % 3]
-			});
+			static_cast<float>((i * 240 + 80) % static_cast<int>(W)),by, by,-32.f - (i % 3) * 10.f,i * 1.4f,
+			0.88f + (i % 2) * 0.16f, wingCols[i % 3]});
 	}
 }
-
-void Game::spawnSparkleBurst(sf::Vector2f pos, sf::Color col, int count)
-{
+//--------------------------------
+void Game::spawnSparkleBurst(sf::Vector2f pos, sf::Color col, int count){
 	for (int i = 0; i < count; ++i) {
 		const float ang = (static_cast<float>(i) / count) * 2.f * kPi + menuTime;
 		const float spd = 48.f + static_cast<float>((i * 29) % 85);
 		sparkles.push_back({
-			pos.x, pos.y,
-			std::cos(ang) * spd,
-			std::sin(ang) * spd - 20.f,
-			3.0f + static_cast<float>(i % 3) * 1.2f,
-			0.f,
-			0.45f + static_cast<float>(i % 3) * 0.12f,
-			col
-			});
+			pos.x, pos.y,std::cos(ang) * spd,std::sin(ang) * spd - 20.f,3.0f + static_cast<float>(i % 3) * 1.2f,0.f,
+			0.45f + static_cast<float>(i % 3) * 0.12f,col});
 	}
 }
-
-void Game::updateLiveMenu(float dt)
-{
+//----------------------------
+void Game::updateLiveMenu(float dt){
 	menuTime += dt;
 	const float W = static_cast<float>(WIN_WIDTH);
-
 	for (auto& c : clouds) {
 		c.x -= c.speed * dt;
 		if (c.x < -140.f) c.x = W + 140.f;
@@ -304,11 +251,9 @@ void Game::updateLiveMenu(float dt)
 			bf.baseY = 378.f + std::fmod(bf.baseY + 37.f, 68.f);
 		}
 	}
-
-	// Natural forward run: cat dashes visibly on left meadow, passes behind buttons, exits right & loops
+	// Cat movement in live menu
 	catRunX += 72.f * dt;
 	if (catRunX > W + 120.f) catRunX = -150.f;
-
 	float hopY = 0.f;
 	if (manualHopTimer >= 0.f) {
 		manualHopTimer += dt;
@@ -316,7 +261,6 @@ void Game::updateLiveMenu(float dt)
 		if (manualHopTimer >= dur) manualHopTimer = -1.f;
 		else hopY = std::sin((manualHopTimer / dur) * kPi) * 86.f;
 	}
-
 	if (cat) {
 		cat->update();
 		cat->cat_sprite.setScale({ 0.7f, 0.7f });
@@ -330,7 +274,6 @@ void Game::updateLiveMenu(float dt)
 			}
 		}
 	}
-
 	for (auto it = dustPuffs.begin(); it != dustPuffs.end();) {
 		it->life += dt; it->x -= 120.f * dt; it->y -= 14.f * dt; it->r += 13.f * dt;
 		if (it->life >= it->maxLife) it = dustPuffs.erase(it); else ++it;
@@ -340,67 +283,53 @@ void Game::updateLiveMenu(float dt)
 		if (it->life >= it->maxLife) it = sparkles.erase(it); else ++it;
 	}
 }
-
-void Game::drawLiveMenuWorld()
-{
+//----------------------------
+void Game::drawLiveMenuWorld(){
 	const float H = static_cast<float>(WIN_HEIGHT);
-
-	// 1. Bright sunny cartoon blue sky
+	// Bright sunny cartoon blue sky
 	drawVerticalTint(win, 0.f, H, sf::Color(58, 178, 255), sf::Color(192, 238, 255));
 	win.draw(bg_sprite);
-
-	// 2. Fluffy white clouds & gentle birds
-	for (const auto& c : clouds)
-		drawSoftCloud(win, { c.x, c.y }, c.scale, sf::Color(255, 255, 255, 235));
-
+	// Fluffy white clouds & gentle birds
+	for (const auto& c : clouds) { drawSoftCloud(win, { c.x, c.y }, c.scale, sf::Color(255, 255, 255, 235));  }
 	for (const auto& b : birds) {
 		const float flap = std::sin(menuTime * 5.2f + b.phase) * 5.f * b.scale;
 		const float span = 11.f * b.scale;
 		const sf::Color birdCol(58, 86, 122, 165);
-		sf::ConvexShape wingL(3);
+		sf::ConvexShape wingL(3);  //left wing
 		wingL.setPoint(0, { b.x, b.y });
 		wingL.setPoint(1, { b.x - span, b.y - 3.f + flap });
 		wingL.setPoint(2, { b.x - span * 0.3f, b.y + 2.f * b.scale });
 		wingL.setFillColor(birdCol); win.draw(wingL);
-
-		sf::ConvexShape wingR(3);
+		sf::ConvexShape wingR(3);   //right wing
 		wingR.setPoint(0, { b.x, b.y });
 		wingR.setPoint(1, { b.x + span, b.y - 3.f + flap });
 		wingR.setPoint(2, { b.x + span * 0.3f, b.y + 2.f * b.scale });
 		wingR.setFillColor(birdCol); win.draw(wingR);
 	}
-
-	// 3. Parallax mountains, cottage & windmill + ground base
 	win.draw(scenery1_sprite);
 	win.draw(scenery2_sprite);
 	win.draw(ground1_sprite);
 	win.draw(ground2_sprite);
 
-	// Subtle warm earth tone along bottom cliff face
 	drawVerticalTint(win, 518.f, H, sf::Color(198, 118, 66, 0), sf::Color(126, 62, 32, 65));
 
-	// 4. Tiny cheerful white meadow daisies sitting along the grass strip
 	for (const auto& mb : meadowBlooms) {
 		const float sway = std::sin(menuTime * 2.1f + mb.phase) * 1.5f;
 		drawDaisy(win, { mb.x + sway, mb.y }, 5.6f * mb.scale, mb.col);
 	}
-
-	// 5. Fluttering pastel butterflies
 	for (const auto& bf : butterflies) {
 		const float flap = 0.35f + 0.65f * std::fabs(std::sin(menuTime * 9.f + bf.phase));
 		const float wr = 5.8f * bf.scale;
-		sf::CircleShape wL(wr, 10); wL.setOrigin({ wr, wr });
+		sf::CircleShape wL(wr, 10); wL.setOrigin({ wr, wr });   //left wing
 		wL.setScale({ flap, 1.15f }); wL.setRotation(sf::degrees(-24.f));
 		wL.setPosition({ bf.x - 2.8f * flap * bf.scale, bf.y });
 		wL.setFillColor(bf.wingCol); win.draw(wL);
 
-		sf::CircleShape wR(wr, 10); wR.setOrigin({ wr, wr });
+		sf::CircleShape wR(wr, 10); wR.setOrigin({ wr, wr });   //right wing
 		wR.setScale({ flap, 1.15f }); wR.setRotation(sf::degrees(24.f));
 		wR.setPosition({ bf.x + 2.8f * flap * bf.scale, bf.y });
 		wR.setFillColor(bf.wingCol); win.draw(wR);
 	}
-
-	// 6. Dust puffs & live cat running smoothly along the meadow BEHIND the center menu
 	for (const auto& d : dustPuffs) {
 		const float fade = 1.f - (d.life / d.maxLife);
 		sf::CircleShape p(d.r, 12);
@@ -409,7 +338,6 @@ void Game::drawLiveMenuWorld()
 		p.setFillColor(sf::Color(255, 250, 232, static_cast<std::uint8_t>(145 * fade)));
 		win.draw(p);
 	}
-
 	if (cat) {
 		const float catX = cat->cat_sprite.getPosition().x + 58.f;
 		const float heightAbove = std::max(0.f, 425.f - cat->cat_sprite.getPosition().y);
@@ -422,7 +350,6 @@ void Game::drawLiveMenuWorld()
 		win.draw(sh);
 		win.draw(cat->cat_sprite);
 	}
-
 	for (const auto& sp : sparkles) {
 		const float fade = 1.f - (sp.life / sp.maxLife);
 		sf::CircleShape p(sp.r * fade, 10);
@@ -432,13 +359,11 @@ void Game::drawLiveMenuWorld()
 		win.draw(p);
 	}
 }
-
-void Game::drawCornerMeadowBushes()
-{
+//-----------------------
+void Game::drawCornerMeadowBushes(){
 	const float W = static_cast<float>(WIN_WIDTH);
 	const float H = static_cast<float>(WIN_HEIGHT);
-
-	auto drawBushCluster = [&](float baseX, float dir) {
+	auto drawBushCluster = [&](float baseX, float dir) {     //lambda function (capture clause by reference)
 		const struct Leaf { float x, y, r; sf::Color col; } leaves[5] = {
 			{ dir * 18.f,  -12.f, 34.f, sf::Color(86, 168, 42) },
 			{ dir * 56.f,  -26.f, 30.f, sf::Color(112, 194, 52) },
@@ -463,33 +388,27 @@ void Game::drawCornerMeadowBushes()
 		drawDaisy(win, { baseX + dir * 48.f, H - 36.f }, 12.f);
 		drawDaisy(win, { baseX + dir * 94.f, H - 20.f }, 8.5f);
 		};
-
 	drawBushCluster(0.f, 1.f);
 	drawBushCluster(W, -1.f);
 }
-
-void Game::drawPawVentureSign(sf::Vector2f center)
-{
+//------------------------------
+void Game::drawPawVentureSign(sf::Vector2f center){
 	const float bobY = std::sin(menuTime * 2.0f) * 2.2f;
 	const sf::Vector2f sc{ center.x, center.y + bobY };
 	const sf::Vector2f signSz{ 416.f, 114.f };
-
-	// Soft floating blue paw prints in the bright sky above-left and above-right
+	// above paws
 	drawPawPrint(win, { sc.x - 246.f, sc.y - 68.f }, 22.f, -22.f, sf::Color(255, 255, 255, 165));
 	drawPawPrint(win, { sc.x + 244.f, sc.y - 72.f }, 22.f, 22.f, sf::Color(255, 255, 255, 165));
-
 	// Cute coral-pink paws with cream rim peeking next to the wooden plank
 	drawPawPrint(win, { sc.x - 256.f, sc.y + 18.f }, 23.f, -28.f, sf::Color(255, 248, 240));
 	drawPawPrint(win, { sc.x - 256.f, sc.y + 18.f }, 18.f, -28.f, sf::Color(238, 128, 128));
 	drawPawPrint(win, { sc.x + 248.f, sc.y - 10.f }, 24.f, 20.f, sf::Color(255, 248, 240));
 	drawPawPrint(win, { sc.x + 248.f, sc.y - 10.f }, 19.f, 20.f, sf::Color(244, 152, 162));
-
 	// Wooden plank sign with leaf sprouts + smiling peeking orange cat on top
 	drawWoodenSignPlank(win, sc, signSz);
 	drawPeekingCat(win, { sc.x, sc.y - signSz.y * 0.5f + 4.f }, menuTime, 0.90f);
-
 	// Chunky golden-orange "PAW" text + chocolate-brown paw print anchored right inside 'A'
-	sf::Text pawWord(titleFont, "PAW", 74u);
+	sf::Text pawWord(titleFont, "PAW", 74u);    //u->unsigned int
 	pawWord.setStyle(sf::Text::Bold);
 	pawWord.setOutlineThickness(5.2f);
 	pawWord.setOutlineColor(kCocoaDark);
@@ -503,7 +422,6 @@ void Game::drawPawVentureSign(sf::Vector2f center)
 	pawWord.setPosition({ sc.x, sc.y - 26.f });
 	win.draw(pawWord);
 
-	// SFML 3.1+ safe measurement using getLocalBounds() (avoids deprecated findCharacterPos)
 	sf::Text measure(titleFont, "A", 74u);
 	measure.setStyle(sf::Text::Bold);
 	const float aWidth = measure.getLocalBounds().size.x;
@@ -515,7 +433,6 @@ void Game::drawPawVentureSign(sf::Vector2f center)
 	const float aCenterLocalX = (paBounds.position.x + paBounds.size.x) - aWidth * 0.5f;
 	const float wordCenterLocalX = pawBounds.position.x + pawBounds.size.x * 0.5f;
 	drawPawPrint(win, { sc.x + (aCenterLocalX - wordCenterLocalX), sc.y - 20.f }, 14.5f, -4.f, kCocoaDark);
-
 	// Chunky warm-cream "VENTURE" text tucked cleanly below "PAW"
 	sf::Text ventureWord(titleFont, "VENTURE", 38u);
 	ventureWord.setStyle(sf::Text::Bold);
@@ -530,12 +447,10 @@ void Game::drawPawVentureSign(sf::Vector2f center)
 	ventureWord.setPosition({ sc.x, sc.y + 27.f });
 	win.draw(ventureWord);
 }
-
-void Game::updateAllButtons(float dt)
-{
+//-------------------------------------
+void Game::updateAllButtons(float dt){
 	const bool down = win.hasFocus() && sf::Mouse::isButtonPressed(sf::Mouse::Button::Left);
-	auto tick = [&](std::optional<Button>& b) { if (b) b->update(dt, down); };
-
+	auto tick = [&](std::optional<Button>& b) { if (b) b->update(dt, down); };   //lambda function (capture clause by reference)
 	if (currentState == AppState::MainMenu) {
 		tick(btnPlay); tick(btnLeaderboard); tick(btnSettings); tick(btnExit); tick(btnMenuMute);
 	}
@@ -558,17 +473,12 @@ void Game::updateAllButtons(float dt)
 		tick(btnPlayAgain); tick(btnGameOverLeaderboard); tick(btnGameOverMenu);
 	}
 }
-
-// ============================================================================
-// 3. SETUP MENUS & UNIFIED CREAM/CHOCOLATE/JELLY UI
-// ============================================================================
-void Game::setupMenusAndUi()
-{
-	const float cx = WIN_WIDTH * 0.5f;
+// SETUP MENUS & UI
+void Game::setupMenusAndUi(){
+	const float cx = WIN_WIDTH * 0.5f;    //centre of game window(screen)
 	const float W = static_cast<float>(WIN_WIDTH);
 	const float H = static_cast<float>(WIN_HEIGHT);
-
-	overlayBackdrop.setSize({ W, H });
+	overlayBackdrop.setSize({ W, H });   //sf::RectangleShape obj ;  Purpose= when pause button pressed then this appears to make prominent foreground panel
 	overlayBackdrop.setFillColor(sf::Color(48, 28, 12, 96));
 
 	panelHeaderText.setCharacterSize(34u);
@@ -678,9 +588,8 @@ void Game::setupMenusAndUi()
 	refreshLeaderboardUi(Difficulty::Easy);
 	refreshBestBadge();
 }
-
-void Game::refreshBestBadge()
-{
+//----------------------
+void Game::refreshBestBadge(){
 	const int overallBest = std::max({
 		leaderboard.getBestScore(Difficulty::Easy),
 		leaderboard.getBestScore(Difficulty::Medium),
@@ -688,7 +597,7 @@ void Game::refreshBestBadge()
 		});
 	placeText(bestBadgeText, "BEST  " + std::to_string(overallBest), { static_cast<float>(WIN_WIDTH) - 166.f, 50.f });
 }
-
+//----------------------------
 void Game::refreshSettingsUi()
 {
 	const bool mMuted = audio.isMusicMuted();
@@ -715,8 +624,7 @@ void Game::refreshSettingsUi()
 	placeText(volumeLabelText, mMuted ? "MUTED" : std::to_string(vol) + "%", { WIN_WIDTH * 0.5f, 350.f });
 }
 
-void Game::refreshLeaderboardUi(Difficulty tab)
-{
+void Game::refreshLeaderboardUi(Difficulty tab){
 	leaderboardTab = tab;
 	btnTabEasy->setTheme(tab == Difficulty::Easy ? ButtonTheme::Green : ButtonTheme::CreamInactive);
 	btnTabEasy->setActive(tab == Difficulty::Easy);
@@ -754,12 +662,8 @@ void Game::refreshLeaderboardUi(Difficulty tab)
 		lbScoreTexts.push_back(sTxt);
 	}
 }
-
-// ============================================================================
-// 4. STATE TRANSITIONS
-// ============================================================================
-void Game::startNewRun(Difficulty difficulty)
-{
+// STATE TRANSITIONS
+void Game::startNewRun(Difficulty difficulty){
 	currentDifficulty = difficulty;
 	moveGround_speed = (difficulty == Difficulty::Easy) ? 270 : (difficulty == Difficulty::Medium) ? 360 : 460;
 	moveScenery_speed = (difficulty == Difficulty::Easy) ? 100 : (difficulty == Difficulty::Medium) ? 135 : 175;
@@ -776,7 +680,7 @@ void Game::startNewRun(Difficulty difficulty)
 	audio.setMood(AudioMood::Playing);
 	isNewRecord = scoreSaved = false;
 
-	if (hudFontLoaded) {
+	if (isHudFontLoaded) {
 		scoreText.setString("SCORE  0");
 		coinsText.setString("x 0");
 		fishText.setString("x 0");
@@ -847,11 +751,8 @@ void Game::updateNameInputDisplay()
 	placeText(nameInputText, playerNameInput + (blink ? "_" : ""), { WIN_WIDTH * 0.5f, 318.f });
 }
 
-// ============================================================================
-// 5. MAIN LOOP, EVENTS, UPDATE & RENDER
-// ============================================================================
-void Game::startGameLoop()
-{
+//mAIN LOOP, EVENTS, UPDATE & RENDER
+void Game::startGameLoop(){
 	sf::Clock clock;
 	while (win.isOpen())
 	{
@@ -995,9 +896,8 @@ void Game::handleEvent(const sf::Event& event)
 		}
 	}
 }
-
-void Game::update(sf::Time& dt)
-{
+//-------------------
+void Game::update(sf::Time& dt){
 	const float fdt = dt.asSeconds();
 	audio.update(fdt);
 	updateAllButtons(fdt);
@@ -1020,7 +920,7 @@ void Game::update(sf::Time& dt)
 	cat->update();
 	spawner->update(fdt, static_cast<float>(moveGround_speed), *cat, stats);
 	if (stats.isGameOver) {
-		if (hudFontLoaded) {
+		if (isHudFontLoaded) {
 			scoreText.setString("SCORE  " + std::to_string(stats.score));
 			coinsText.setString("x " + std::to_string(stats.coins));
 			fishText.setString("x " + std::to_string(stats.fish));
@@ -1060,7 +960,7 @@ void Game::update(sf::Time& dt)
 		if (it->life >= it->maxLife) it = sparkles.erase(it); else ++it;
 	}
 
-	if (hudFontLoaded) {
+	if (isHudFontLoaded) {
 		scoreText.setString("SCORE  " + std::to_string(stats.score));
 		coinsText.setString("x " + std::to_string(stats.coins));
 		fishText.setString("x " + std::to_string(stats.fish));
@@ -1072,13 +972,13 @@ void Game::update(sf::Time& dt)
 	moveGround(dt, static_cast<float>(moveGround_speed));
 	moveScenery(dt, static_cast<float>(moveScenery_speed));
 }
-
+//------------------------
 void Game::draw()
 {
 	const float cx = WIN_WIDTH * 0.5f;
 	const float W = static_cast<float>(WIN_WIDTH);
 
-	// ---- MENU SCREENS (live sunny meadow + cat running behind center UI) ----
+	//MENU SCREENS  
 	if (currentState == AppState::MainMenu || currentState == AppState::LevelSelect ||
 		currentState == AppState::Settings || currentState == AppState::Leaderboard)
 	{
@@ -1087,15 +987,15 @@ void Game::draw()
 
 		if (currentState == AppState::MainMenu)
 		{
-			// Top-right Best Score cream pill & circular cream sound toggle
+			// Top-right Best Score
 			drawCreamPanel(win, { W - 166.f, 50.f }, { 136.f, 38.f }, 19.f, 2.8f, true, false);
 			win.draw(bestBadgeText);
 			btnMenuMute->draw(win);
 
-			// Wooden sign + peeking smiling orange cat + "PAW VENTURE" title
+			// Wooden sign + cat + "PAW VENTURE" title
 			drawPawVentureSign({ cx, 162.f });
 
-			// Leaf-sprouted pill stack directly underneath sign
+			// Leaf directly underneath wooden sign
 			btnPlay->draw(win);
 			btnLeaderboard->draw(win);
 			btnSettings->draw(win);
@@ -1112,7 +1012,6 @@ void Game::draw()
 		{
 			drawCreamCardHeader(win, panelHeaderText, "Settings", { cx, 304.f }, { 500.f, 404.f }, 146.f, 38.f, 36u, true);
 
-			// Matching cream volume groove with green bar & glossy paw thumb knob
 			drawCreamPanel(win, { cx, 364.f }, { 228.f, 46.f }, 20.f, 2.6f, false, false);
 			const float volFrac = audio.isMusicMuted() ? 0.f : std::clamp(audio.getMusicVolume() / 100.f, 0.f, 1.f);
 			const sf::Vector2f barPos{ cx - 88.f, 372.f };
@@ -1149,10 +1048,8 @@ void Game::draw()
 				row.setOutlineThickness(1.6f);
 				win.draw(row);
 
-				const sf::Color medalCol = (i == 0) ? sf::Color(246, 178, 36)
-					: (i == 1) ? sf::Color(168, 182, 198)
-					: (i == 2) ? sf::Color(198, 116, 62)
-					: sf::Color(226, 192, 162);
+				const sf::Color medalCol = (i == 0) ? sf::Color(246, 178, 36) : (i == 1) ? sf::Color(168, 182, 198)
+					: (i == 2) ? sf::Color(198, 116, 62) : sf::Color(226, 192, 162);
 				if (i < 3) {
 					drawPawPrint(win, { cx - 246.f, lbRowPositions[i].y + 1.f }, 18.f, -6.f, kCocoa);
 					drawPawPrint(win, { cx - 246.f, lbRowPositions[i].y }, 16.f, -6.f, medalCol);
@@ -1173,8 +1070,7 @@ void Game::draw()
 		}
 		return;
 	}
-
-	// ---- ACTIVE GAMEPLAY WORLD + SEPARATE COINS PILL + COIN PROGRESS BAR ----
+	// ACTIVE GAMEPLAY WORLD + SEPARATE COINS PILL + COIN PROGRESS BAR 
 	win.draw(bg_sprite); win.draw(scenery1_sprite); win.draw(scenery2_sprite);
 	win.draw(ground1_sprite); win.draw(ground2_sprite);
 	if (spawner) spawner->render(win);
@@ -1194,7 +1090,7 @@ void Game::draw()
 	const float coinFill = (coinBarFlash > 0.35f) ? 1.f : (static_cast<float>(stats.coins % 100) / 100.f);
 	drawCoinProgressBar(win, { 150.f, 88.f }, { 220.f, 32.f }, 21.f, coinFill, coinBarFlash);
 
-	if (hudFontLoaded) {
+	if (isHudFontLoaded) {
 		win.draw(scoreText);
 		win.draw(coinsText);
 		win.draw(fishText);
@@ -1210,15 +1106,12 @@ void Game::draw()
 	}
 	win.draw(modeHudText);
 	win.draw(controlsHintText);
-
-	if (currentState == AppState::Playing)
-	{
+	if (currentState == AppState::Playing){
 		btnPauseHud->draw(win);
 		btnSlideHud->draw(win);
 		btnJumpHud->draw(win);
 	}
-	else if (currentState == AppState::Paused)
-	{
+	else if (currentState == AppState::Paused){
 		win.draw(overlayBackdrop);
 		drawCreamCardHeader(win, panelHeaderText, "Paused", { cx, 304.f }, { 476.f, 416.f }, 138.f, 38.f, 38u, true);
 		drawCreamPanel(win, { cx, 194.f }, { 376.f, 36.f }, 18.f, 2.4f, false, false);
@@ -1227,8 +1120,7 @@ void Game::draw()
 		win.draw(pauseInfoText);
 		btnResume->draw(win); btnRestart->draw(win); btnPauseMute->draw(win); btnPauseMainMenu->draw(win);
 	}
-	else if (currentState == AppState::GameOver)
-	{
+	else if (currentState == AppState::GameOver){
 		win.draw(overlayBackdrop);
 		if (isNewRecord) {
 			drawCreamCardHeader(win, panelHeaderText, "Game Over", { cx, 304.f }, { 580.f, 444.f }, 126.f, 42.f, 40u, true);
@@ -1263,10 +1155,7 @@ void Game::draw()
 	}
 }
 
-
-// ============================================================================
-// 6. PARALLAX SCROLLING
-// ============================================================================
+// Movement of ground and scenery  :)
 void Game::moveGround(sf::Time& dt, float speed)
 {
 	ground1_sprite.move({ -speed * dt.asSeconds(), 0.f });

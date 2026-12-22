@@ -11,12 +11,12 @@
 #include "Button.h"
 #include "LeaderboardManager.h"
 
-enum class AppState { MainMenu, LevelSelect, Settings, Leaderboard, Playing, Paused, GameOver };
+enum class AppState { MainMenu, LevelSelect, Settings, Leaderboard, Playing, Paused, GameOver };   //7 states 
 
 class Game
 {
 public:
-	Game(sf::RenderWindow& window);
+	Game(sf::RenderWindow& window);   //ctor
 	sf::RenderWindow& win;
 	void startGameLoop();
 	std::optional<Cat> cat;
@@ -46,19 +46,18 @@ private:
 	int lastCoinMilestone = 0;
 	float coinBarFlash = 0.f;
 
-	// Friendly Rounded Fonts (declare BEFORE sf::Text members)
-	sf::Font hudFont;
-	sf::Font titleFont;
-	bool hudFontLoaded = false;
-	bool titleFontLoaded = false;
+	// Friendly Rounded Fonts
+	sf::Font hudFont,titleFont;
+	bool isHudFontLoaded = false;
+	bool isTitleFontLoaded = false;
 
-	// In-Game HUD
-	sf::Text scoreText{ hudFont }, coinsText{ hudFont }, coinProgressText{ hudFont }, fishText{ hudFont };
-	sf::Text modeHudText{ hudFont }, controlsHintText{ hudFont };
+	// Text
+	sf::Text scoreText{ hudFont }, coinsText{ hudFont }, coinProgressText{ hudFont }, fishText{ hudFont },
+		modeHudText{ hudFont }, controlsHintText{ hudFont };
 	sf::CircleShape fishBody;
 	sf::ConvexShape fishTail;
 
-	// World Textures & Sprites
+	// Textures & Sprites
 	sf::Texture bg_texture, ground_texture, scenery_texture;
 	sf::Sprite bg_sprite, ground1_sprite, ground2_sprite, scenery1_sprite, scenery2_sprite;
 
@@ -95,13 +94,11 @@ private:
 	sf::Text panelHeaderText{ titleFont }, bestBadgeText{ hudFont }, menuHintText{ hudFont };
 
 	// Buttons (Menu, Subscreens, Active Gameplay Touch Controls)
-	std::optional<Button> btnPlay, btnLeaderboard, btnSettings, btnExit, btnMenuMute;
-	std::optional<Button> btnEasy, btnMedium, btnHard, btnLevelBack;
-	std::optional<Button> btnMuteMusic, btnMuteSfx, btnVolDown, btnVolUp, btnSettingsBack;
-	std::optional<Button> btnTabEasy, btnTabMedium, btnTabHard, btnLeaderboardBack;
-	std::optional<Button> btnPauseHud, btnJumpHud, btnSlideHud;
-	std::optional<Button> btnResume, btnRestart, btnPauseMute, btnPauseMainMenu;
-	std::optional<Button> btnPlayAgain, btnGameOverLeaderboard, btnGameOverMenu;
+	std::optional<Button> btnPlay, btnLeaderboard, btnSettings, btnExit, btnMenuMute,
+		   btnEasy, btnMedium, btnHard, btnLevelBack,btnMuteMusic, btnMuteSfx, btnVolDown,
+		   btnVolUp, btnSettingsBack,btnTabEasy, btnTabMedium, btnTabHard, btnLeaderboardBack,
+		   btnPauseHud, btnJumpHud, btnSlideHud,btnResume, btnRestart, btnPauseMute,
+		btnPauseMainMenu,btnPlayAgain, btnGameOverLeaderboard, btnGameOverMenu;
 
 	// Settings, Leaderboard & Game Over UI
 	Difficulty leaderboardTab = Difficulty::Easy;
