@@ -104,6 +104,7 @@ void ObjectSpawner::update(float dt, float baseSpeed, Cat& cat, GameplayStats& s
     }
 
     // Automatic cleanup of off-screen or collected objects
+    //Clean-up
     objects.erase(
         std::remove_if(objects.begin(), objects.end(),
             [](const std::unique_ptr<GameObject>& obj) {
