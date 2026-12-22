@@ -39,7 +39,7 @@ void Cat::setState(CatState state)
 
 void Cat::landOnPlatform(float platformTopY)
 {
-	float catH = cat_sprite.getGlobalBounds().size.y;
+	float catH = cat_sprite.getGlobalBounds().size.y;    //cat height
 	float standY = platformTopY - catH + 30.f; // Lower paws onto the grass top
 	currentGroundY = standY;
 	velocityY = 0.f;
