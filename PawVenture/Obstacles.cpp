@@ -1,11 +1,7 @@
 #include "Obstacles.h"
 
-Obstacles::Obstacles(float padding)
-    : GameObject(),
-    obstacles_sprite(obstacles_texture),
-    obstacle_speed(450),
-    random_obstacle(0),
-    hitboxPadding(padding)
+Obstacles::Obstacles(float padding) : GameObject(),obstacles_sprite(obstacles_texture),
+    obstacle_speed(450),random_obstacle(0),hitboxPadding(padding)
 {
     obstacles_texture.loadFromFile("CatRunner_Assets/Images/Obstacles/obstacles_sheet.png");
 
@@ -38,13 +34,9 @@ void Obstacles::moveLeft(sf::Time& dt)
     obstacles_sprite.move({ -obstacle_speed * dt.asSeconds(), 0.f });
 }
 
-Obstacles::Obstacles(const Obstacles& ob)
-    : GameObject(),
-    obstacles_texture(ob.obstacles_texture),
-    obstacles_sprite(obstacles_texture),
-    obstacle_speed(ob.obstacle_speed),
-    random_obstacle(ob.random_obstacle),
-    hitboxPadding(ob.hitboxPadding)
+Obstacles::Obstacles(const Obstacles& ob) : GameObject(),obstacles_texture(ob.obstacles_texture),
+    obstacles_sprite(obstacles_texture),obstacle_speed(ob.obstacle_speed),
+    random_obstacle(ob.random_obstacle),hitboxPadding(ob.hitboxPadding)
 {
     obstacles_sprite.setTexture(obstacles_texture, true);
     if (random_obstacle == 0) {
@@ -98,7 +90,7 @@ bool Obstacles::isPlatform()
     return random_obstacle == 2;
 }
 
-// --- Functions moved from Obstacle.cpp ---
+// --- --------------------------------------------- ---
 
 void Obstacles::update(float dt, float currentSpeed)
 {
